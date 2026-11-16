@@ -1,6 +1,6 @@
 # HINT
 
-Project page for **HINT: Human-Intent Inception for Long-Horizon Robot Manipulation**.
+Project page for **HINT: Human-Intent Inception for Agentic Robot Manipulation**.
 
 Repository: [robot-hint/robot-hint.github.io](https://github.com/robot-hint/robot-hint.github.io)
 
