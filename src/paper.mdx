@@ -1,5 +1,5 @@
 ---
-title: "HINT: Human-Intent Inception for Agentic Robot Manipulation"
+title: "HINT: Efficient Agent-Policy Coordination with Grounded Intent Steering for Robotic Manipulation"
 authors:
   - name: Mingyu Mei
     url: "https://github.com/zming-Mei"
@@ -7,6 +7,9 @@ authors:
   - name: Haojie Xu
     url: "https://github.com/xuhaojie026"
     notes: ["1"]
+  - name: Hongjie Fang
+    url: "https://tonyfang.net/"
+    notes: ["2", "†"]
   - name: Shihao Jin
     url: "https://github.com/orgs/ZJU-RVIL/people/kirchhoff114514"
     notes: ["1"]
@@ -19,12 +22,12 @@ authors:
   - name: Zhengrui Lv
     url: "mailto:3240103193@zju.edu.cn"
     notes: ["1"]
-  - name: Hongjie Fang
-    url: "https://tonyfang.net/"
-    notes: ["2"]
   - name: Shirun Tang
     url: "https://www.linkedin.com/in/shiruntang/"
     notes: ["3"]
+  - name: Ding Pan
+    url: "mailto:panding@zju.edu.cn"
+    notes: ["1"]
   - name: Guang Chen
     url: "mailto:icomputing@126.com"
     notes: ["1", "4"]
@@ -34,6 +37,9 @@ authors:
   - name: Huiliang Shen
     url: "https://person.zju.edu.cn/en/shenhl"
     notes: ["1"]
+  - name: Cewu Lu
+    url: "https://www.mvig.org/"
+    notes: ["2"]
   - name: Zaixing He
     url: "https://person.zju.edu.cn/en/zaixinghe"
     notes: ["1", "†"]
@@ -47,7 +53,7 @@ notes:
   - symbol: "4"
     text: EndlessAI
   - symbol: "†"
-    text: "Corresponding author"
+    text: "Corresponding authors"
 links:
   - name: Paper
     url: "https://arxiv.org/pdf/2609.02653"
@@ -62,7 +68,7 @@ links:
 theme: device
 favicon: favicon.svg
 
-description: "HINT converts sparse language intent into continuous, target-specific visual guidance for long-horizon robot manipulation — without adding trainable parameters to the foundation action policy."
+description: "HINT combines slow-fast intent management with grounded intent steering, enabling efficient robot manipulation and zero-shot semantic sorting without further policy training."
 thumbnail: teaser.jpeg
 ---
 
@@ -74,61 +80,68 @@ import ExperimentDemos from "./components/ExperimentDemos.astro";
 import ResultCharts from "./components/ResultCharts.astro";
 import HighlightingDemos from "./components/HighlightingDemos.astro";
 import SmallCopy from "./components/SmallCopy.astro";
+import ZeroShotDemos from "./components/ZeroShotDemos.astro";
 
-import teaser from "./assets/teaser.jpeg";
-import framework from "./assets/framework.jpeg";
-import tasks from "./assets/task.jpeg";
-import oodExperiment from "./assets/ood_task.jpeg";
+import teaser from "./assets/figures/teaser.png";
+import framework from "./assets/figures/framework.png";
+import tasks from "./assets/figures/tasks.png";
+import oodExperiment from "./assets/figures/ood-settings.png";
+import zeroShot from "./assets/figures/zero-shot.png";
 
 ## Overview
 
 <Abstract>
 
-Humans can perform complex manipulations from a simple overall instruction while continuously adapting to evolving visual observations. Current vision-language-action (VLA) models struggle under dense, evolving visual inputs and sparse language guidance: visual correlations can dominate semantic intent, so actions follow visual shortcuts rather than human goals. We present **HINT** (**H**uman-**INT**ent **IN**cep**T**ion), an agentic framework inspired by human manipulation: semantic intent changes sparsely at manipulation-pattern transitions, whereas continuous control depends on the evolving object-hand relationship. HINT invokes semantic reasoning only at those transitions to resolve the current subtask and target, then maintains this commitment through multi-view grounding and visual tracking. Two visual interfaces — image-space highlighting and attention-prior injection — communicate the tracked intent to the action policy without adding trainable parameters to the foundation action model. Across three long-horizon tasks and out-of-distribution variants, HINT improves intent understanding, task progress, and end-to-end success on two foundation policies while preserving low-latency control.
+Combining high-level reasoning with visuomotor policies is promising for long-horizon manipulation. However, language alone may fail to guide target selection, and frequent reasoning can hinder responsiveness. **HINT** combines **slow-fast intent management** with **grounded intent steering** for efficient agent-policy coordination. A slow reasoning agent selects the subtask and target, while a fast monitoring agent tracks execution, maintains target grounding across views, and triggers reasoning on demand. Tracked masks highlight target pixels and bias attention toward target tokens, adding no trainable policy parameters. Across three long-horizon tasks and two foundation action policies, HINT improves target selection, task progress, and end-to-end success. Gains extend to unseen configurations and a novel semantic sorting task without further policy training. The slow-fast design reduces execution time while preserving intent fidelity, letting robots pursue new semantic goals with existing motor skills and sparse semantic reasoning.
 
 </Abstract>
 
 <OverviewVideo />
 
 <Figure fullWidth>
-  <Picture slot="figure" src={teaser} alt="Motivation and overview of HINT." priority />
-  <Fragment slot="caption">**HINT** turns sparse language intent into continuous visual guidance. **(a)** Humans identify, track, and attend to the intended target. **(b)** HINT reasons at pattern transitions, tracks the target, and injects spatial intent into the action policy. **(c)** Evaluation covers unseen objects, layouts, colors, and instructions.</Fragment>
+  <Picture slot="figure" src={teaser} alt="HINT coordinates reasoning and monitoring agents with an action policy through continuous grounded intent steering." priority />
+  <Fragment slot="caption">**Overview of HINT.** **(a)** Humans identify the intended target and maintain visual attention throughout an interaction. **(b)** A slow reasoning agent and a fast monitoring agent guide the action policy through visual highlighting and attention biasing. **(c)** Evaluation spans familiar tasks, unseen configurations, and zero-shot kitchenware and garbage sorting.</Fragment>
 </Figure>
 
 ## Method
 
 <Figure fullWidth>
-  <Picture slot="figure" src={framework} alt="System overview of HINT." />
-  <Fragment slot="caption">**System overview.** **(1)** A pattern router selects views and the next semantic-update time. **(2)** At an update, HINT resolves and grounds the active target, then tracks it. **(3)** Intent is injected via pixel highlighting and a token-level attention prior.</Fragment>
+  <Picture slot="figure" src={framework} alt="Slow-fast agentic intent management and grounded intent steering, connected by execution feedback." />
+  <Fragment slot="caption">**Two complementary components.** Slow-fast intent management determines the subtask and target, monitors progress, and maintains grounding across selected camera views. Grounded intent steering turns tracked masks into pixel-level highlighting and token-level attention bias for the action policy.</Fragment>
 </Figure>
 
 <SmallCopy>
 
-HINT separates *what* to act on from *how* to act: it maintains human intent, while the pretrained action policy retains responsibility for motor execution.
+HINT connects an agent's semantic knowledge with a policy's learned motor skills. Semantic decisions can remain stable across several action chunks while spatial guidance adapts continuously.
 
-- **Which & when.** Pattern-aware perception scheduling uses the current manipulation pattern to determine which view to prioritize and when semantic perception should be updated. Semantic reasoning is invoked only at pattern transitions, coupling sparse intent updates with continuous visuomotor control.
-- **What & where.** High-level semantic intent changes sparsely, whereas low-level visual attention evolves continuously. Pattern-triggered reasoning establishes a semantic commitment when the manipulation context changes; goal-consistent tracking then maintains the spatial realization of the committed target.
-- **How.** View-routed semantic intent injection decouples semantic reasoning from action generation. Complementary image-level highlighting and token-level attention bias communicate the tracked target to the policy without adding trainable parameters to the foundation action model.
+- **Slow reasoning agent.** Selects the active subtask and intended target, then establishes its initial visual grounding using the instruction, observations, and execution context.
+- **Fast monitoring agent.** Assesses execution progress, selects informative camera views, and tracks target masks. Subtask completion or execution failure triggers semantic reconsideration; lost tracking can trigger re-grounding without changing the underlying intent.
+- **Grounded intent steering.** Refreshes visual highlighting and attention bias from the tracked masks at every policy invocation. The policy receives the active instruction and all camera views, with spatial guidance applied to the selected views. Neither interface adds trainable parameters to the action backbone.
 
 </SmallCopy>
 
 ## Experiments
 
-We evaluate on dual-arm PiPER robots with one global and two wrist cameras, using **fruit-vegetable sorting**, **word spelling**, and **peg-in-hole insertion**. HINT is a plug-and-play interface on Wall-OSS-0.5 and $\pi_{0.5}$, with no extra trainable parameters in the action backbone.
-
+We evaluate on a **dual-arm AgileX PiPER** robot with one global and two wrist cameras across **fruit-vegetable sorting**, **word spelling**, and **peg-in-hole insertion**. Both **Wall-OSS-0.5** and **$\pi_{0.5}$** are fine-tuned on mask-annotated demonstrations with HINT's visual highlighting and attention bias. The default configuration uses Qwen3-VL-8B for slow reasoning, a lightweight scheduler for fast monitoring, and SAM2 for tracking.
 
 <Figure fullWidth>
-  <Picture slot="figure" src={tasks} alt="Evaluation tasks and their manipulation-pattern decomposition." />
-  <Fragment slot="caption">**Tasks.** Sorting and spelling loop over multiple pick-and-place subtasks $S_1 \to \cdots \to S_K$ (free move → pre-contact → transport). Peg-in-hole consists of two stages $S_1$ and $S_2$, each further requiring dexterous contact.</Fragment>
+  <Picture slot="figure" src={tasks} alt="Representative execution sequences for fruit-vegetable sorting, word spelling, and peg-in-hole insertion." />
+  <Fragment slot="caption">**Evaluation tasks.** Sorting assigns objects to instructed destinations; spelling arranges letter blocks to name the displayed object; insertion places the specified template and inserts a matching peg. Training uses 50, 80, and 150 demonstrations, respectively.</Fragment>
 </Figure>
 
+We report **Intention Score (IS)** for correct target selections, **Progress Score (PS)** for completed subtasks, and **Full-Task Success Rate (Full SR)** for fully successful trials. All scores are percentages. Evaluation uses 20 ID sorting trials, 15 ID spelling trials, 20 ID insertion trials, and 10 trials per OOD condition.
+
 ### In-distribution
+
+Averaged equally across tasks and backbones, HINT raises intention score from **49.1% to 90.8%**, progress score from **39.4% to 78.1%**, and full-task success from **7.8% to 46.1%**.
 
 <ExperimentDemos setting="id" />
 
 <ResultCharts setting="id" />
 
 ### Out-of-distribution
+
+Unseen object identities, attributes, layouts, goals, and instructions test whether agent guidance transfers familiar motor skills to new configurations. Across tasks and backbones, mean progress score rises from **33.7% to 65.1%**, and full-task success from **1.7% to 23.3%**.
 
 <Figure fullWidth>
   <Picture slot="figure" src={oodExperiment} alt="Semantic-compositional OOD configurations." />
@@ -139,9 +152,20 @@ We evaluate on dual-arm PiPER robots with one global and two wrist cameras, usin
 
 <ResultCharts setting="ood" />
 
-## Highlighting Inputs
+## Zero-Shot Generalization
 
-These videos show Policy observations after **pixel-level visual semantic highlighting**. Training observations are rendered with the same overlay used at deployment. Each manipulation pattern determines a unique **routed view**—global or wrist—for highlighting; all other views remain unmodified.
+A policy trained on fruit-vegetable sorting is deployed on a new semantic task: **place kitchenware in the white basket and garbage in the black bussing bin**. This evaluation uses **no additional demonstrations or policy training**. Qwen3-VL-8B handles slow reasoning and Qwen3-VL-2B handles fast monitoring, while the existing $\pi_{0.5}$ policy executes the actions.
+
+<Figure fullWidth>
+  <Picture slot="figure" src={zeroShot} alt="Zero-shot kitchenware and garbage sorting: task rules and comparison of vanilla pi 0.5 with HINT." />
+  <Fragment slot="caption">**New semantics, existing motor skills.** The task introduces unfamiliar categories and grasping requirements, including rim grasps, small objects, and deformable materials. HINT improves target selection and task progress, reaching **40.0%** full-task success compared with **0.0%** for the vanilla policy.</Fragment>
+</Figure>
+
+<ZeroShotDemos />
+
+## Visual Highlighting
+
+These videos show policy observations after **pixel-level visual highlighting**, one of HINT's two grounded intent interfaces. Training uses annotated masks; deployment uses tracked masks. The fast monitoring agent selects the global or wrist view for guidance while the remaining views stay unmodified.
 
 <HighlightingDemos />
 

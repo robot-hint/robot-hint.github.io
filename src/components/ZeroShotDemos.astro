@@ -1,0 +1,98 @@
+---
+import scene01 from "../assets/video/zero-shot/scene-01.mp4";
+import scene05 from "../assets/video/zero-shot/scene-05.mp4";
+import scene08 from "../assets/video/zero-shot/scene-08.mp4";
+
+const metrics = [
+  { label: "Intention Score", baseline: 52.7, hint: 83.6 },
+  { label: "Progress Score", baseline: 49.1, hint: 81.8 },
+  { label: "Full-Task Success Rate", baseline: 0.0, hint: 40.0 },
+];
+
+const videos = [
+  {
+    title: "Scene 01",
+    src: scene01,
+    description: "Cups, a dish, and a spoon alongside foil and crumpled paper.",
+  },
+  {
+    title: "Scene 05",
+    src: scene05,
+    description:
+      "A cup and dish alongside a plastic bottle, wrapping, and tissue.",
+  },
+  {
+    title: "Scene 08",
+    src: scene08,
+    description: "A larger mixed set of kitchenware, packaging, and paper.",
+  },
+];
+---
+
+<div class="experiment-panel not-prose">
+  <div
+    class="border-b border-zinc-100 bg-gradient-to-br from-emerald-50/80 via-white to-blue-50/50 px-5 py-6 sm:px-8 dark:border-zinc-800 dark:from-emerald-950/30 dark:via-zinc-950 dark:to-blue-950/30"
+  >
+    <p
+      class="m-0 text-xs font-semibold tracking-[0.14em] text-emerald-700 uppercase dark:text-emerald-300"
+    >
+      Zero-shot semantic sorting
+    </p>
+    <h3 class="mt-2 mb-2 text-xl font-semibold text-zinc-900 dark:text-white">
+      Kitchenware or garbage?
+    </h3>
+    <p class="m-0 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+      Kitchenware → white basket · Garbage → black bin
+    </p>
+    <div class="mt-5 grid gap-3 sm:grid-cols-3">
+      {
+        metrics.map((metric) => (
+          <div class="rounded-2xl border border-emerald-200/80 bg-white/90 p-4 dark:border-emerald-900 dark:bg-zinc-900">
+            <p class="m-0 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              {metric.label}
+            </p>
+            <p class="mt-2 mb-1 text-3xl font-semibold tracking-tight text-emerald-700 dark:text-emerald-300">
+              {metric.hint.toFixed(1)}%
+            </p>
+            <p class="m-0 text-xs text-zinc-500 dark:text-zinc-400">
+              π₀.₅: {metric.baseline.toFixed(1)}% · HINT: +
+              {(metric.hint - metric.baseline).toFixed(1)} pp
+            </p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-3 mb-0 text-xs text-zinc-500 dark:text-zinc-400">
+      Aggregate results from the paper; the three videos below are individual
+      evaluation examples.
+    </p>
+  </div>
+  <div class="grid gap-5 p-4 sm:p-6 lg:grid-cols-3">
+    {
+      videos.map((video) => (
+        <figure class="m-0 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
+          <video
+            class="block aspect-[4/3] w-full bg-black object-contain"
+            src={video.src}
+            aria-label={`Zero-shot kitchenware and garbage sorting: ${video.title}`}
+            width="640"
+            height="480"
+            controls
+            loop
+            muted
+            playsinline
+            preload="metadata"
+          />
+          <figcaption class="p-4">
+            <p class="m-0 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              {video.title}
+            </p>
+            <p class="mt-1 mb-0 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              {video.description}
+            </p>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</div>

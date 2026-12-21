@@ -44,7 +44,7 @@ interface Task {
   description: string;
   metrics: {
     is: Metric;
-    sub: Metric;
+    ps: Metric;
     full: Metric;
   };
   videos: Rollout[];
@@ -65,14 +65,34 @@ const idTasks: Task[] = [
       "Place fruits and vegetables into the baskets specified by color.",
     metrics: {
       is: { hint: 91.2, pi: 52.2, delta: 39.0 },
-      sub: { hint: 91.2, pi: 52.2, delta: 39.0 },
+      ps: { hint: 91.2, pi: 52.2, delta: 39.0 },
       full: { hint: 60.0, pi: 10.0, delta: 50.0 },
     },
     videos: [
-      { method: "pi", name: "π₀.₅", variant: "Red basket", src: idSortingPiRed },
-      { method: "hint", name: "HINT", variant: "Red basket", src: idSortingHintRed },
-      { method: "pi", name: "π₀.₅", variant: "Blue basket", src: idSortingPiBlue },
-      { method: "hint", name: "HINT", variant: "Blue basket", src: idSortingHintBlue },
+      {
+        method: "pi",
+        name: "π₀.₅",
+        variant: "Red basket",
+        src: idSortingPiRed,
+      },
+      {
+        method: "hint",
+        name: "HINT",
+        variant: "Red basket",
+        src: idSortingHintRed,
+      },
+      {
+        method: "pi",
+        name: "π₀.₅",
+        variant: "Blue basket",
+        src: idSortingPiBlue,
+      },
+      {
+        method: "hint",
+        name: "HINT",
+        variant: "Blue basket",
+        src: idSortingHintBlue,
+      },
     ],
   },
   {
@@ -83,12 +103,17 @@ const idTasks: Task[] = [
       "Identify the object in front of the board and spell it with letter blocks in order.",
     metrics: {
       is: { hint: 97.9, pi: 44.7, delta: 53.2 },
-      sub: { hint: 95.7, pi: 42.6, delta: 53.1 },
+      ps: { hint: 95.7, pi: 42.6, delta: 53.1 },
       full: { hint: 86.7, pi: 13.3, delta: 73.4 },
     },
     videos: [
       { method: "pi", name: "π₀.₅", variant: "WOLF", src: idSpellingPiWolf },
-      { method: "hint", name: "HINT", variant: "WOLF", src: idSpellingHintWolf },
+      {
+        method: "hint",
+        name: "HINT",
+        variant: "WOLF",
+        src: idSpellingHintWolf,
+      },
       { method: "pi", name: "π₀.₅", variant: "BOX", src: idSpellingPiBox },
       { method: "hint", name: "HINT", variant: "BOX", src: idSpellingHintBox },
     ],
@@ -101,7 +126,7 @@ const idTasks: Task[] = [
       "Pick up the specified-color template, place it in the black tray, then insert the matching-shape peg.",
     metrics: {
       is: { hint: 100.0, pi: 35.0, delta: 65.0 },
-      sub: { hint: 67.5, pi: 27.5, delta: 40.0 },
+      ps: { hint: 67.5, pi: 27.5, delta: 40.0 },
       full: { hint: 40.0, pi: 5.0, delta: 35.0 },
     },
     videos: [
@@ -142,14 +167,24 @@ const oodTasks: Task[] = [
       "Place fruits and vegetables into the bowls specified by spatial relations.",
     metrics: {
       is: { hint: 82.6, pi: 56.5, delta: 26.1 },
-      sub: { hint: 80.4, pi: 52.2, delta: 28.2 },
+      ps: { hint: 80.4, pi: 52.2, delta: 28.2 },
       full: { hint: 30.0, pi: 0.0, delta: 30.0 },
     },
     videos: [
       { method: "pi", name: "π₀.₅", variant: "Left", src: oodSortingPiLeft },
-      { method: "hint", name: "HINT", variant: "Left", src: oodSortingHintLeft },
+      {
+        method: "hint",
+        name: "HINT",
+        variant: "Left",
+        src: oodSortingHintLeft,
+      },
       { method: "pi", name: "π₀.₅", variant: "Right", src: oodSortingPiRight },
-      { method: "hint", name: "HINT", variant: "Right", src: oodSortingHintRight },
+      {
+        method: "hint",
+        name: "HINT",
+        variant: "Right",
+        src: oodSortingHintRight,
+      },
     ],
   },
   {
@@ -160,14 +195,24 @@ const oodTasks: Task[] = [
       "Identify the object in front of the board and spell it with letter blocks in order.",
     metrics: {
       is: { hint: 95.5, pi: 40.9, delta: 54.6 },
-      sub: { hint: 87.5, pi: 36.4, delta: 51.1 },
+      ps: { hint: 87.5, pi: 36.4, delta: 51.1 },
       full: { hint: 30.0, pi: 0.0, delta: 30.0 },
     },
     videos: [
       { method: "pi", name: "π₀.₅", variant: "APPLE", src: oodSpellingPiApple },
-      { method: "hint", name: "HINT", variant: "APPLE", src: oodSpellingHintApple },
+      {
+        method: "hint",
+        name: "HINT",
+        variant: "APPLE",
+        src: oodSpellingHintApple,
+      },
       { method: "pi", name: "π₀.₅", variant: "ROBOT", src: oodSpellingPiRobot },
-      { method: "hint", name: "HINT", variant: "ROBOT", src: oodSpellingHintRobot },
+      {
+        method: "hint",
+        name: "HINT",
+        variant: "ROBOT",
+        src: oodSpellingHintRobot,
+      },
     ],
   },
   {
@@ -178,7 +223,7 @@ const oodTasks: Task[] = [
       "Place the specified template by novel color or spatial relation, then insert the matching-shape peg.",
     metrics: {
       is: { hint: 90.0, pi: 26.7, delta: 63.3 },
-      sub: { hint: 55.0, pi: 20.0, delta: 35.0 },
+      ps: { hint: 55.0, pi: 20.0, delta: 35.0 },
       full: { hint: 30.0, pi: 0.0, delta: 30.0 },
     },
     videos: [
@@ -211,19 +256,17 @@ const oodTasks: Task[] = [
 ];
 
 const tasks = setting === "id" ? idTasks : oodTasks;
-const settingKicker = setting === "id" ? "In-distribution" : "Out-of-distribution";
+const settingKicker =
+  setting === "id" ? "In-distribution" : "Out-of-distribution";
 
 const metricCards = [
   { key: "is" as const, label: "Intention Score", short: "IS" },
-  { key: "sub" as const, label: "Subtask Success Rate", short: "Sub. SR" },
+  { key: "ps" as const, label: "Progress Score", short: "PS" },
   { key: "full" as const, label: "Full-Task Success Rate", short: "Full SR" },
 ];
 ---
 
-<div
-  class="experiment-demos experiment-panel not-prose"
-  data-setting={setting}
->
+<div class="experiment-demos experiment-panel not-prose" data-setting={setting}>
   <div
     class="border-b border-zinc-100 bg-gradient-to-br from-blue-50/80 via-white to-zinc-50 px-5 py-5 sm:px-8 sm:py-6 dark:border-zinc-800 dark:from-blue-950/30 dark:via-zinc-950 dark:to-zinc-950"
   >
@@ -342,12 +385,14 @@ const metricCards = [
   };
 
   const activate = (root: HTMLElement, taskId: string) => {
-    root.querySelectorAll<HTMLButtonElement>("[data-task-btn]").forEach((btn) => {
-      btn.setAttribute(
-        "aria-selected",
-        btn.dataset.taskBtn === taskId ? "true" : "false",
-      );
-    });
+    root
+      .querySelectorAll<HTMLButtonElement>("[data-task-btn]")
+      .forEach((btn) => {
+        btn.setAttribute(
+          "aria-selected",
+          btn.dataset.taskBtn === taskId ? "true" : "false",
+        );
+      });
 
     root.querySelectorAll<HTMLElement>("[data-task-panel]").forEach((panel) => {
       const active = panel.dataset.taskPanel === taskId;
@@ -358,12 +403,16 @@ const metricCards = [
     pauseVideos(root);
   };
 
-  document.querySelectorAll<HTMLElement>(".experiment-demos").forEach((root) => {
-    root.querySelectorAll<HTMLButtonElement>("[data-task-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const taskId = btn.dataset.taskBtn;
-        if (taskId) activate(root, taskId);
-      });
+  document
+    .querySelectorAll<HTMLElement>(".experiment-demos")
+    .forEach((root) => {
+      root
+        .querySelectorAll<HTMLButtonElement>("[data-task-btn]")
+        .forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const taskId = btn.dataset.taskBtn;
+            if (taskId) activate(root, taskId);
+          });
+        });
     });
-  });
 </script>

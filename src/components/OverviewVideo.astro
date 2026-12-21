@@ -1,5 +1,6 @@
 ---
 import hintDemo from "../assets/video/hint-demo.mp4";
+import poster from "../assets/video/hint-demo-poster.jpg";
 ---
 
 <figure
@@ -8,14 +9,16 @@ import hintDemo from "../assets/video/hint-demo.mp4";
   <video
     class="overview-video w-full bg-black object-contain"
     src={hintDemo}
+    poster={poster.src}
     aria-label="HINT overview demonstration"
+    width="1920"
+    height="1080"
     controls
     loop
     muted
     playsinline
     autoplay
-    preload="metadata"
-  ></video>
+    preload="metadata"></video>
 </figure>
 
 <script>

@@ -11,7 +11,7 @@ interface TaskChart {
   title: string;
   values: {
     is: number[];
-    sub: number[];
+    ps: number[];
     full: number[];
   };
 }
@@ -35,7 +35,7 @@ const idTasks: TaskChart[] = [
     title: "Fruit-Vegetable Sorting",
     values: {
       is: [53.1, 52.2, 85.8, 91.2],
-      sub: [53.1, 52.2, 85.8, 91.2],
+      ps: [53.1, 52.2, 85.8, 91.2],
       full: [0.0, 10.0, 40.0, 60.0],
     },
   },
@@ -44,7 +44,7 @@ const idTasks: TaskChart[] = [
     title: "Word Spelling",
     values: {
       is: [44.7, 44.7, 83.0, 97.9],
-      sub: [36.2, 42.6, 80.9, 95.7],
+      ps: [36.2, 42.6, 80.9, 95.7],
       full: [13.3, 13.3, 40.0, 86.7],
     },
   },
@@ -53,7 +53,7 @@ const idTasks: TaskChart[] = [
     title: "Peg-in-Hole Insertion",
     values: {
       is: [65.0, 35.0, 86.7, 100.0],
-      sub: [25.0, 27.5, 47.5, 67.5],
+      ps: [25.0, 27.5, 47.5, 67.5],
       full: [5.0, 5.0, 10.0, 40.0],
     },
   },
@@ -65,7 +65,7 @@ const oodTasks: TaskChart[] = [
     title: "Fruit-Vegetable Sorting",
     values: {
       is: [47.8, 56.5, 73.9, 82.6],
-      sub: [37.0, 52.2, 65.2, 80.4],
+      ps: [37.0, 52.2, 65.2, 80.4],
       full: [0.0, 0.0, 20.0, 30.0],
     },
   },
@@ -74,7 +74,7 @@ const oodTasks: TaskChart[] = [
     title: "Word Spelling",
     values: {
       is: [36.4, 40.9, 81.8, 95.5],
-      sub: [31.8, 36.4, 72.7, 87.5],
+      ps: [31.8, 36.4, 72.7, 87.5],
       full: [0.0, 0.0, 20.0, 30.0],
     },
   },
@@ -83,7 +83,7 @@ const oodTasks: TaskChart[] = [
     title: "Peg-in-Hole Insertion",
     values: {
       is: [50.0, 26.7, 83.3, 90.0],
-      sub: [25.0, 20.0, 30.0, 55.0],
+      ps: [25.0, 20.0, 30.0, 55.0],
       full: [10.0, 0.0, 10.0, 30.0],
     },
   },
@@ -93,7 +93,7 @@ const tasks = setting === "id" ? idTasks : oodTasks;
 const ticks = [100, 75, 50, 25, 0];
 const metricOptions = [
   { key: "is", label: "Intention Score (IS)" },
-  { key: "sub", label: "Subtask SR" },
+  { key: "ps", label: "Progress Score (PS)" },
   { key: "full", label: "Full-Task SR" },
 ];
 ---
@@ -102,9 +102,15 @@ const metricOptions = [
   class="result-charts not-prose mx-auto my-10 w-full overflow-hidden rounded-2xl border border-zinc-200/90 bg-gradient-to-br from-zinc-50 via-white to-blue-50/60 p-3 shadow-[0_12px_40px_-24px_rgba(15,23,42,0.35)] sm:p-5 dark:border-zinc-700/80 dark:from-zinc-900 dark:via-zinc-900 dark:to-blue-950/30"
   data-setting={setting}
 >
-  <div class="rounded-xl border border-zinc-200/80 bg-white px-3 py-4 sm:px-5 sm:py-5 dark:border-zinc-700 dark:bg-zinc-950">
-    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <label class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-300">
+  <div
+    class="rounded-xl border border-zinc-200/80 bg-white px-3 py-4 sm:px-5 sm:py-5 dark:border-zinc-700 dark:bg-zinc-950"
+  >
+    <div
+      class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <label
+        class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-300"
+      >
         Metric:
         <select
           data-metric
@@ -117,7 +123,9 @@ const metricOptions = [
           }
         </select>
       </label>
-      <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-zinc-600 dark:text-zinc-300">
+      <div
+        class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-zinc-600 dark:text-zinc-300"
+      >
         {
           methods.map((method) => (
             <span class="inline-flex items-center gap-1.5">
@@ -167,8 +175,9 @@ const metricOptions = [
                         <div class="relative w-full flex-1">
                           <div
                             data-bar
+                            data-method-label={method.label}
                             data-is={task.values.is[index]}
-                            data-sub={task.values.sub[index]}
+                            data-ps={task.values.ps[index]}
                             data-full={task.values.full[index]}
                             class:list={[
                               "result-bar absolute bottom-0 left-1/2 w-[70%] max-w-[2.35rem] -translate-x-1/2 rounded-t-[7px]",
@@ -198,7 +207,8 @@ const metricOptions = [
                     <span
                       class:list={[
                         "w-full max-w-[3.25rem] text-center text-[10px] leading-tight text-zinc-600 dark:text-zinc-400",
-                        method.ours && "font-semibold text-zinc-800 dark:text-zinc-200",
+                        method.ours &&
+                          "font-semibold text-zinc-800 dark:text-zinc-200",
                       ]}
                     >
                       {method.axis}
@@ -217,7 +227,7 @@ const metricOptions = [
 <script>
   const metricLabels: Record<string, string> = {
     is: "IS",
-    sub: "Sub. SR",
+    ps: "PS",
     full: "Full SR",
   };
 
@@ -232,6 +242,7 @@ const metricOptions = [
         const raw = bar.dataset[metric] ?? "0";
         const value = Number(raw);
         bar.style.height = `${Math.max(0, value)}%`;
+        bar.title = `${bar.dataset.methodLabel}: ${value.toFixed(1)}`;
         const label = bar.querySelector("[data-value]");
         if (label) label.textContent = value.toFixed(1);
       });

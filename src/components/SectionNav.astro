@@ -3,7 +3,8 @@ const sections = [
   { label: "Overview", href: "#overview" },
   { label: "Method", href: "#method" },
   { label: "Experiments", href: "#experiments" },
-  { label: "Highlighting", href: "#highlighting-inputs" },
+  { label: "Zero-Shot", href: "#zero-shot-generalization" },
+  { label: "Highlighting", href: "#visual-highlighting" },
   { label: "BibTeX", href: "#bibtex" },
 ];
 ---
@@ -12,7 +13,9 @@ const sections = [
   class="not-prose sticky top-0 z-50 border-b border-zinc-200/80 bg-white/85 shadow-sm shadow-zinc-950/5 backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/85"
   aria-label="Page sections"
 >
-  <div class="mx-auto flex h-14 max-w-[72rem] items-center justify-center gap-4 px-4 sm:px-6">
+  <div
+    class="mx-auto flex h-14 max-w-[72rem] items-center justify-center gap-4 px-4 sm:px-6"
+  >
     <a
       href="#top"
       class="shrink-0 text-sm font-bold tracking-tight text-zinc-950 hover:text-blue-600 dark:text-white dark:hover:text-blue-300"
@@ -21,7 +24,7 @@ const sections = [
     </a>
     <div class="h-5 w-px shrink-0 bg-zinc-200 dark:bg-zinc-700"></div>
     <div
-      class="section-nav-scroll flex min-w-0 items-center justify-center gap-1 overflow-x-auto"
+      class="section-nav-scroll flex min-w-0 items-center gap-1 overflow-x-auto"
     >
       {
         sections.map((section) => (
@@ -52,7 +55,16 @@ const sections = [
       link.classList.toggle("section-link-active", active);
       if (active) {
         link.setAttribute("aria-current", "location");
-        link.scrollIntoView({ block: "nearest", inline: "nearest" });
+        const scroller = link.parentElement;
+        if (scroller) {
+          scroller.scrollTo({
+            left:
+              link.offsetLeft -
+              scroller.offsetLeft -
+              (scroller.clientWidth - link.clientWidth) / 2,
+            behavior: "instant",
+          });
+        }
       } else {
         link.removeAttribute("aria-current");
       }
