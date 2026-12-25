@@ -11,18 +11,15 @@ const metrics = [
 
 const videos = [
   {
-    title: "Scene 01",
     src: scene01,
     description: "Cups, a dish, and a spoon alongside foil and crumpled paper.",
   },
   {
-    title: "Scene 05",
     src: scene05,
     description:
       "A cup and dish alongside a plastic bottle, wrapping, and tissue.",
   },
   {
-    title: "Scene 08",
     src: scene08,
     description: "A larger mixed set of kitchenware, packaging, and paper.",
   },
@@ -74,7 +71,7 @@ const videos = [
           <video
             class="block aspect-[4/3] w-full bg-black object-contain"
             src={video.src}
-            aria-label={`Zero-shot kitchenware and garbage sorting: ${video.title}`}
+            aria-label={`Zero-shot kitchenware and garbage sorting: ${video.description}`}
             width="640"
             height="480"
             controls
@@ -84,10 +81,7 @@ const videos = [
             preload="metadata"
           />
           <figcaption class="p-4">
-            <p class="m-0 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              {video.title}
-            </p>
-            <p class="mt-1 mb-0 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+            <p class="m-0 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
               {video.description}
             </p>
           </figcaption>
